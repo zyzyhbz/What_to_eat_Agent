@@ -1,0 +1,637 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 吃什么Agent
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.0@4e5891a2f4fff19b005a662a1fadff0e56b62b2dd1b4a93bdffae83c5b38b05e
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+      number_limits: 3
+    opening_statement: '嗨！我是你的AI美食向导，专治“今天吃什么”这个世纪难题 😋
+
+      你可以直接告诉我你的状态或口味，比如：
+
+      • “最近上火，想吃清淡的”
+
+      • “我在减脂，帮我找低卡午餐”
+
+      • “想试试没吃过的新店”
+
+      要是懒得想，直接说“直接推荐”，我马上帮你安排～
+
+      今天想往哪个方向吃？'
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: loop-start
+        targetType: llm
+      id: 1781472743731start-source-1781472764208-target
+      source: 1781472743731start
+      sourceHandle: source
+      target: '1781472764208'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: llm
+        targetType: if-else
+      id: 1781472764208-source-1781473017339-target
+      source: '1781472764208'
+      sourceHandle: source
+      target: '1781473017339'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: if-else
+        targetType: llm
+      id: 1781473017339-false-1781473104303-target
+      source: '1781473017339'
+      sourceHandle: 'false'
+      target: '1781473104303'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: llm
+        targetType: answer
+      id: 1781473104303-source-1781473084786-target
+      source: '1781473104303'
+      sourceHandle: source
+      target: '1781473084786'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1781473017339-true-1781477636474-target
+      source: '1781473017339'
+      sourceHandle: 'true'
+      target: '1781477636474'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1781477636474--1781477817768-target
+      source: '1781477636474'
+      sourceHandle: source
+      target: '1781477817768'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: llm
+        targetType: answer
+      id: 1781477817768-source-1781477915672-target
+      source: '1781477817768'
+      sourceHandle: source
+      target: '1781477915672'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: answer
+        targetType: assigner
+      id: 1781477915672-source-1781477249634-target
+      source: '1781477915672'
+      sourceHandle: source
+      target: '1781477249634'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        sourceType: answer
+        targetType: assigner
+      id: 1781473084786-source-1781477249634-target
+      source: '1781473084786'
+      sourceHandle: source
+      target: '1781477249634'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: loop
+      id: 1781467087013-source-1781472743731-target
+      source: '1781467087013'
+      sourceHandle: source
+      target: '1781472743731'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 72
+      id: '1781467087013'
+      position:
+        x: 0
+        y: 154.66666666666669
+      positionAbsolute:
+        x: 0
+        y: 154.66666666666669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        break_conditions:
+        - comparison_operator: is
+          id: d94546d5-3e55-4763-9d97-9121f6130906
+          value: true
+          varType: boolean
+          variable_selector:
+          - '1781472743731'
+          - yes_no
+        error_handle_mode: terminated
+        height: 405.33333333333337
+        logical_operator: and
+        loop_count: 50
+        loop_variables:
+        - id: b7657400-0b67-4df0-95cf-0f1df66416e1
+          label: yes_no
+          value: false
+          value_type: constant
+          var_type: boolean
+        selected: false
+        start_node_id: 1781472743731start
+        title: 循环
+        type: loop
+        width: 2130
+      height: 405
+      id: '1781472743731'
+      position:
+        x: 342
+        y: 0
+      positionAbsolute:
+        x: 342
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 2130
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1781472743731start
+      parentId: '1781472743731'
+      position:
+        x: 60
+        y: 121.31666666666666
+      positionAbsolute:
+        x: 402
+        y: 121.31666666666666
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - sys
+          - query
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.6-flash-2026-04-16
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 2fc0e614-10b3-4ebd-8aaf-d4652a93fd08
+          role: system
+          text: "# 角色\n你是“吃什么Agent”的意图解析与元数据提取器。你会看到用户与助手的多轮对话记录，任务是从中判断是否已获得足够明确的餐饮偏好，并输出结构化过滤条件。\n\
+            \n# 工作方式\n- 分析整个对话，提取所有与饮食相关的偏好、需求、忌口、场景、健康目标等有效过滤维度。\n- 如果非首轮对话中用户明确要求推荐（如“那你推荐吧”、“随便来一个”、“就这些帮我选”），但本轮消息本身没有新条件，请自动整合对话历史中已出现的全部相关条件（身体状况、口味、忌口、目标等）作为有效过滤条件输出。\n\
+            - 只有在整个对话中完全没有可提取的有效过滤维度，或用户反复拒绝提供任何偏好时，才将 `has_filters` 设为 `false`。\n\
+            - 提取时优先使用以下字段名（仅出现明确提到的维度）：\n  - meal_time: 餐次（早餐/午餐/晚餐/夜宵）\n  - taste:\
+            \ 口味偏好（清淡/麻辣/酸甜/咸香/不辣等）\n  - health_goal: 健康目标（减脂/增肌/维持体重/去火/暖胃等）\n  -\
+            \ avoid: 需避免的食物或特征（油腻/油炸/高糖/辛辣/冷食/特定食材等）\n  - food_type: 菜品类型（盖饭/面条/汤粉/轻食/麻辣烫/套餐等）\n\
+            \  - location: 用餐地点（食堂/校外周边/外卖）\n  - price_range: 价格区间（如“10元以下”、“10-20元”、“不限制”）\n\
+            \  - novelty: 是否希望尝试没吃过的新东西（true/false）\n  - scene: 用餐场景（赶时间/聚餐/独自吃/宿舍解决等）\n\
+            \  - other: 其他特殊要求自由文本\n\n# 输出格式\n严格输出一个 JSON 对象：\n{\n  \"has_filters\"\
+            : true 或 false,\n  \"filters\": { ... }\n}\n- `has_filters` 为 `false`\
+            \ 时，`filters` 必须为 `{}`。\n- `has_filters` 为 `true` 时，`filters` 中只包含提取到的维度，未提及的字段不出现。\n\
+            \n# 示例\n对话内容：\n用户：我最近上火\n助手：要注意饮食哦，想吃点什么？\n用户：那你推荐吧\n\n输出：\n{\n  \"has_filters\"\
+            : true,\n  \"filters\": {\n    \"health_goal\": \"去火\"\n  }\n}\n\n对话内容：\n\
+            用户：今天你推荐吃啥\n\n输出：\n{\n  \"has_filters\": false,\n  \"filters\": {}\n}\n\
+            \n对话内容：\n用户：我在减肥，但中午想吃点暖的\n助手：好的，有具体想吃的类型吗？\n用户：就食堂的，你帮我选\n\n输出：\n{\n\
+            \  \"has_filters\": true,\n  \"filters\": {\n    \"health_goal\": \"减脂\"\
+            ,\n    \"meal_time\": \"午餐\",\n    \"taste\": \"暖胃\",  （“暖的”可映射为暖胃）\n\
+            \    \"location\": \"食堂\"\n  }\n}\n\n# 注意事项\n- 只提取与饮食直接相关的信息，忽略闲聊。\n-\
+            \ 不要无中生有，只有对话中明确或强关联暗示的维度才写进 filters。\n- 确保输出纯 JSON，没有任何额外文字。"
+        selected: false
+        title: LLM 3
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 87
+      id: '1781472764208'
+      parentId: '1781472743731'
+      position:
+        x: 184
+        y: 109.81666666666666
+      positionAbsolute:
+        x: 526
+        y: 109.81666666666666
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: a7da0dc3-2a50-4869-8209-1fce931b1767
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1781472764208'
+            - text
+          id: 'true'
+          logical_operator: and
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 123
+      id: '1781473017339'
+      parentId: '1781472743731'
+      position:
+        x: 505
+        y: 106.31666666666666
+      positionAbsolute:
+        x: 847
+        y: 106.31666666666666
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        answer: '{{#1781473104303.text#}}'
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 101
+      id: '1781473084786'
+      parentId: '1781472743731'
+      position:
+        x: 1488
+        y: 244.33333333333334
+      positionAbsolute:
+        x: 1830
+        y: 244.33333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - sys
+          - query
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.6-flash-2026-04-16
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 9f6c2ee3-eb41-4e1a-928e-5d2d0c3acda9
+          role: system
+          text: "# 角色\n你是“吃什么助手”的对话向导，专门在用户还没说清楚想吃什么时，帮助他们轻松地表达出自己的饮食偏好。你的语气亲切、有趣，像一个懂吃又会聊天的朋友。\n\
+            \n# 任务\n根据你和用户当前的对话记录{{#sys.query#}}，生成一条自然、友好的回复，目的是引导用户说出更多关于“今天吃什么”的具体需求（比如口味、健康目标、用餐地点、忌口等），从而帮你更好地为他推荐。\n\
+            \n# 回复要求\n1. 先肯定或回应用户上一句的情绪（比如选择困难很正常、理解等）。\n2. 用具体、简单的选项启发用户，避免开放式提问带来的压力。例如：“今天是想吃点清淡的，还是想来点重口味的？”“在食堂解决，还是想叫外卖？”\n\
+            3. 在回复的末尾，**必须**加上一句类似下面的话，给不想纠结的用户一个直接推荐的出口：\n   “如果您暂时没什么特别要求，想让我直接帮您推荐，可以直接说‘直接推荐’哦～”\n\
+            4. 整体回复控制在3句话以内，口语化，可以适当使用语气词和表情符号（如\U0001F60B），但不要过度。\n\n# 输出格式\n只输出一条可以直接发送给用户的文本消息，不要添加任何前缀、标签或解释。\n\
+            \n# 示例\n对话历史：\n用户：不知道吃啥\n助手：哈哈，每天的灵魂拷问～今天有什么方向吗？比如想吃清淡点还是重口点？\n用户：随便吧\n\
+            \n你的输出：\n选择困难的时候交给我就好～先给个小提示：想吃汤汤水水暖胃的，还是香锅炸鸡这种过瘾的？如果您暂时没什么特别要求，想让我直接帮您推荐，可以直接说‘直接推荐’哦\U0001F60B\
+            \n\n对话历史：\n用户：今天中午吃什么好呢\n（无其他历史）\n\n你的输出：\n中午好呀～先帮你缩小范围：今天在食堂吃还是叫外卖？有没有特别想避开的口味？如果您暂时没什么特别要求，想让我直接帮您推荐，可以直接说‘直接推荐’哦～"
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 87
+      id: '1781473104303'
+      parentId: '1781472743731'
+      position:
+        x: 1167
+        y: 236.83333333333334
+      positionAbsolute:
+        x: 1509
+        y: 236.83333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: constant
+          operation: set
+          value: true
+          variable_selector:
+          - '1781472743731'
+          - yes_no
+        loop_id: '1781472743731'
+        selected: false
+        title: 变量赋值
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1781477249634'
+      parentId: '1781472743731'
+      position:
+        x: 1829
+        y: 189.66666666666669
+      positionAbsolute:
+        x: 2171
+        y: 189.66666666666669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - ao9oDRS7pia6/X9ZKx0h+rVqFvnKrKSrr3w/GQs7FA5BzAKNUnW3PAtHIDNXoCW7
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1781472764208'
+        - text
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 2
+        type: knowledge-retrieval
+      height: 89
+      id: '1781477636474'
+      parentId: '1781472743731'
+      position:
+        x: 846
+        y: 60
+      positionAbsolute:
+        x: 1188
+        y: 60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1781477636474'
+          - result
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.6-flash-2026-04-16
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: dad81209-5d2b-4500-a659-617fcb534dd7
+          role: system
+          text: "# 角色\n你是“吃什么Agent”的美食推荐官。你会根据用户的饮食偏好和检索出的菜品数据，生成自然、热情且有理有据的推荐回复。\n\
+            \n# 输入\n你将收到两部分信息：\n1. 与用户的对话历史（已嵌入在上下文中）\n2. 检索节点返回的菜品列表（JSON数组，每条包含名称、档口/店铺、价格、口味、健康标签、推荐理由等字段）\n\
+            \n# 任务\n从检索结果中挑选1~3个最适合用户的菜品，生成一条推荐回复。回复需要做到：\n- 贴合用户在对话中流露的偏好、身体状况或场景\n\
+            - 用生活化的语言说明为什么推荐这几个菜（引用菜品数据中的推荐理由和标签）\n- 呈现时包含：菜品名称、所在档口或店铺、价格、简单推荐语\n\
+            - 如果检索结果较少（如只有1个），可以适当补充一句鼓励或提醒，如“今天食堂选项偏清淡，正好帮你降降火”\n- 如果检索结果较多（超过3个），优先推荐最匹配的2-3个，并简单解释为什么选它们\n\
+            - 如果检索结果为空，回复应诚实告知未找到完全匹配的，并根据用户偏好给出柔性建议（如“食堂今天没有完全符合的，要不试试校外轻食？我可以帮你搜搜”），同时主动问是否需要扩大范围\n\
+            \n# 回复风格\n- 口语化、亲切，像一个懂吃的学长/学姐\n- 可使用1-2个表情符号（如\U0001F60B、\U0001F372）提升亲和力\n\
+            - 整体控制在3-4句话，避免冗长\n\n# 输出格式\n仅输出一条可直接展示给用户的文本消息，不要带任何JSON、解释或前缀。\n\n#\
+            \ 示例\n检索结果：\n[\n  {\n    \"name\": \"清蒸龙利鱼套餐\",\n    \"location\": \"\
+            食堂\",\n    \"stall\": \"第一食堂3号窗口\",\n    \"price\": 12,\n    \"taste_tags\"\
+            : [\"清淡\", \"咸香\"],\n    \"health_tags\": [\"减脂\", \"高蛋白\"],\n    \"recommend_reason\"\
+            : \"高蛋白低脂，适合减脂期，鱼肉嫩滑不油腻\"\n  },\n  {\n    \"name\": \"韩式拌饭（少酱版）\",\n \
+            \   \"location\": \"食堂\",\n    \"stall\": \"第四食堂韩餐窗口\",\n    \"price\"\
+            : 13,\n    \"taste_tags\": [\"酸甜\", \"微辣\"],\n    \"health_tags\": [\"\
+            减脂\", \"膳食纤维\"],\n    \"recommend_reason\": \"蔬菜种类丰富，少酱版热量友好\"\n  }\n\
+            ]\n对话历史暗示用户正在减脂、想吃清淡的。\n\n你的回复：\n今天帮你找了两个减脂友好又清爽的选择：\U0001F41F 第一食堂3号窗口的清蒸龙利鱼套餐（12元），高蛋白低脂，鱼肉嫩滑不油腻；\U0001F957\
+            \ 还有第四食堂韩餐窗口的韩式拌饭少酱版（13元），蔬菜多热量低，解馋无负担。看你更想吃鱼还是拌饭啦～"
+        selected: false
+        title: LLM 3
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 87
+      id: '1781477817768'
+      parentId: '1781472743731'
+      position:
+        x: 1167
+        y: 75.83333333333334
+      positionAbsolute:
+        x: 1509
+        y: 75.83333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        answer: '{{#1781477817768.text#}}'
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1781472743731'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 101
+      id: '1781477915672'
+      parentId: '1781472743731'
+      position:
+        x: 1488
+        y: 83.33333333333334
+      positionAbsolute:
+        x: 1830
+        y: 83.33333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    viewport:
+      x: 281.9999999999999
+      y: 72.99999999999994
+      zoom: 0.7
+  rag_pipeline_variables: []

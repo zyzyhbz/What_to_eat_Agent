@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>吃什么Agent - 你的美食决策专家</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .page-transition {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+        }
+
+        .card-enter {
+            animation: cardSlideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .refresh-spin {
+            animation: spin 0.5s ease-in-out;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .category-tag.active {
+            background-color: #ff7e5f;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 126, 95, 0.3);
+        }
+
+        /* 聊天页面滑入/滑出 */
+        .chat-slide-up {
+            animation: chatSlideUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .chat-slide-down {
+            animation: chatSlideDown 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes chatSlideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes chatSlideDown {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(100%); opacity: 0; }
+        }
+
+        /* 消息气泡淡入 */
+        .msg-enter {
+            animation: msgFadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes msgFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 聊天内食物推荐卡片 */
+        .chat-food-card {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border: 1px solid #fed7aa;
+            border-radius: 16px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="phone-container">
+<!-- 状态栏 -->
+<div class="flex justify-between items-center px-8 pt-4 pb-2 text-xs font-bold text-gray-800 flex-none bg-white z-50">
+<span>9:41</span>
+<div class="flex items-center space-x-1">
+<iconify-icon icon="mdi:signal-cellular-3" width="14"></iconify-icon>
+<iconify-icon icon="mdi:wifi" width="14"></iconify-icon>
+<iconify-icon icon="mdi:battery" width="18"></iconify-icon>
+</div>
+</div>
+<!-- 主内容区域 -->
+<div class="flex-1 relative overflow-hidden" id="main-content">
+<!-- 首页 (Initial State) -->
+<div class="absolute inset-0 p-6 flex flex-col page-transition opacity-100 z-10" id="home-page">
+<!-- Header -->
+<div class="flex flex-col items-center mt-12 mb-10">
+<div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center text-5xl shadow-inner mb-4 animate-bounce">
+                        🤖
+                    </div>
+<h1 class="text-2xl font-bold text-gray-800">吃什么Agent</h1>
+<p class="text-gray-500 mt-2">今天想吃点什么呢？</p>
+</div>
+<!-- 分类标签栏 -->
+<div class="flex flex-col space-y-4">
+<h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider">选择分类</h2>
+<div class="flex overflow-x-auto scroll-hide space-x-3 pb-4">
+<button class="category-tag flex-none px-5 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all duration-300 active:scale-95 whitespace-nowrap" onclick="selectCategory('🔥 直接推荐', this)">🔥 直接推荐</button>
+<button class="category-tag flex-none px-5 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all duration-300 active:scale-95 whitespace-nowrap" onclick="selectCategory('🥗 减脂轻食', this)">🥗 减脂轻食</button>
+<button class="category-tag flex-none px-5 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all duration-300 active:scale-95 whitespace-nowrap" onclick="selectCategory('🍜 暖胃汤面', this)">🍜 暖胃汤面</button>
+<button class="category-tag flex-none px-5 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all duration-300 active:scale-95 whitespace-nowrap" onclick="selectCategory('🍲 清淡去火', this)">🍲 清淡去火</button>
+<button class="category-tag flex-none px-5 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all duration-300 active:scale-95 whitespace-nowrap" onclick="selectCategory('🎲 随便看看', this)">🎲 随便看看</button>
+</div>
+</div>
+<!-- 装饰图示 -->
+<div class="mt-auto mb-8 p-6 bg-orange-50 rounded-3xl border border-orange-100">
+<div class="flex items-center space-x-4">
+<div class="text-3xl">💡</div>
+<div>
+<p class="text-sm font-bold text-orange-800">美食小贴士</p>
+<p class="text-xs text-orange-600 mt-1">均衡饮食能让你心情更愉快哦！</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 推荐结果页 (Result State) -->
+<div class="absolute inset-0 p-6 flex flex-col page-transition opacity-0 translate-x-full z-20 bg-white" id="result-page">
+<!-- 返回按钮 -->
+<button class="flex items-center text-gray-600 mb-6 hover:text-orange-500 transition-colors" onclick="goBack()">
+<iconify-icon icon="mdi:chevron-left" width="24"></iconify-icon>
+<span class="font-medium">返回</span>
+</button>
+<!-- 结果卡片容器 -->
+<div class="flex-1 flex flex-col" id="dish-card-container">
+<!-- 内容由 JS 动态注入 -->
+</div>
+<!-- 操作按钮 -->
+<div class="mt-8 space-y-3">
+<button class="w-full py-4 bg-orange-500 text-white rounded-2xl font-bold shadow-lg shadow-orange-200 active:scale-95 transition-all flex items-center justify-center space-x-2" onclick="refreshResult()">
+<iconify-icon icon="mdi:refresh" id="refresh-icon" width="20"></iconify-icon>
+<span>换一个</span>
+</button>
+</div>
+</div>
+<!-- 对话框视图 (Chat State) -->
+<div class="absolute inset-0 flex flex-col z-30 bg-white hidden" id="chat-page">
+<!-- 顶部导航栏 - 毛玻璃效果 -->
+<div class="flex-none px-4 py-3 flex items-center bg-white/80 backdrop-blur-xl border-b border-gray-100/80 z-10">
+<button class="w-9 h-9 flex-none flex items-center justify-center text-gray-600 hover:text-orange-500 active:scale-90 transition-all" onclick="closeChat()">
+<iconify-icon icon="mdi:chevron-left" width="24"></iconify-icon>
+</button>
+<div class="flex-1 text-center">
+<span class="text-base font-bold text-gray-800">吃什么Agent</span>
+</div>
+<button class="w-9 h-9 flex-none flex items-center justify-center text-gray-400 hover:text-gray-600 active:scale-90 transition-all">
+<iconify-icon icon="mdi:dots-horizontal" width="22"></iconify-icon>
+</button>
+</div>
+<!-- 消息列表 -->
+<div class="flex-1 overflow-y-auto scroll-hide px-4 py-4 space-y-4" id="chat-messages">
+<!-- 由 JS 动态渲染消息气泡 -->
+</div>
+</div>
+</div>
+<!-- 底部输入栏 (共享，已移除 ⊕ 按钮) -->
+<div class="flex-none px-4 py-2.5 bg-white/80 backdrop-blur-sm border-t border-gray-100 flex items-center space-x-3 z-40">
+<div class="flex-1 relative">
+<input class="w-full h-10 px-4 bg-gray-100 rounded-xl text-sm text-gray-700 outline-none focus:ring-2 focus:ring-orange-300 focus:bg-white placeholder-gray-400 transition-all" id="chat-input" placeholder="告诉我你想吃什么…" type="text"/>
+</div>
+<button class="w-9 h-9 flex-none rounded-full bg-orange-400 flex items-center justify-center text-white active:scale-90 transition-all shadow-sm shadow-orange-200/50 hover:bg-orange-500" id="send-btn" onclick="handleSend()">
+<iconify-icon icon="mdi:send" width="16"></iconify-icon>
+</button>
+</div>
+<!-- 底部安全区 -->
+<div class="h-7 bg-white flex-none flex justify-center items-end pb-2">
+<div class="w-32 h-1 bg-gray-200 rounded-full"></div>
+</div>
+</div>
+<script>
+        // 推荐菜品数据
+        const dishes = [
+            { id: 1, name: "麻辣香锅", category: "🔥 直接推荐", rating: 4.8, reason: "麻辣鲜香，各种食材完美融合，下饭神器！", tags: ["热门", "重口", "多人"], emoji: "🥘", color: "from-red-400 to-orange-500" },
+            { id: 2, name: "日式拉面", category: "🔥 直接推荐", rating: 4.7, reason: "浓郁豚骨汤头，搭配劲道面条，一口入魂。", tags: ["暖胃", "经典", "日式"], emoji: "🍜", color: "from-yellow-400 to-orange-400" },
+            { id: 3, name: "鸡胸肉沙拉", category: "🥗 减脂轻食", rating: 4.5, reason: "低卡高蛋白，清脂不油腻，健身达人首选。", tags: ["低卡", "健身", "清爽"], emoji: "🥗", color: "from-green-400 to-emerald-500" },
+            { id: 4, name: "牛油果拌饭", category: "🥗 减脂轻食", rating: 4.6, reason: "优质脂肪与谷物的碰撞，口感绵密丰富。", tags: ["健康", "素食", "营养"], emoji: "🥑", color: "from-lime-400 to-green-500" },
+            { id: 5, name: "红烧牛肉面", category: "🍜 暖胃汤面", rating: 4.9, reason: "大块牛肉炖至酥烂，汤头醇厚，暖心又暖胃。", tags: ["饱腹", "传统", "肉食"], emoji: "🍜", color: "from-red-500 to-brown-600" },
+            { id: 6, name: "番茄鸡蛋面", category: "🍜 暖胃汤面", rating: 4.4, reason: "酸甜开胃，简简单单的家常味道最动人。", tags: ["快手", "家常", "酸甜"], emoji: "🍅", color: "from-red-400 to-yellow-400" },
+            { id: 7, name: "白粥配小菜", category: "🍲 清淡去火", rating: 4.2, reason: "清淡养胃，给肠胃放个假，舒缓身心。", tags: ["养生", "极简", "清淡"], emoji: "🥣", color: "from-blue-100 to-blue-200" },
+            { id: 8, name: "冬瓜排骨汤", category: "🍲 清淡去火", rating: 4.7, reason: "冬瓜消暑清热，排骨鲜美，汤清味厚。", tags: ["滋补", "汤品", "去火"], emoji: "🍲", color: "from-teal-100 to-emerald-200" },
+            { id: 9, name: "广式点心拼盘", category: "🎲 随便看看", rating: 4.8, reason: "精致多样，每一口都是惊喜，下午茶绝配。", tags: ["精致", "多样", "粤式"], emoji: "🥟", color: "from-pink-300 to-orange-300" },
+            { id: 10, name: "墨西哥塔可", category: "🎲 随便看看", rating: 4.5, reason: "色彩缤纷，酸辣爽口，感受异域风情。", tags: ["新奇", "派对", "手拿"], emoji: "🌮", color: "from-yellow-500 to-red-500" }
+        ];
+
+        let currentCategory = "";
+        let isChatOpen = false;
+
+        // 切换页面
+        function switchPage(pageId) {
+            const home = document.getElementById('home-page');
+            const result = document.getElementById('result-page');
+
+            if (pageId === 'result') {
+                home.classList.remove('opacity-100');
+                home.classList.add('opacity-0', '-translate-x-full');
+                result.classList.remove('opacity-0', 'translate-x-full');
+                result.classList.add('opacity-100', 'translate-x-0');
+            } else {
+                result.classList.remove('opacity-100', 'translate-x-0');
+                result.classList.add('opacity-0', 'translate-x-full');
+                home.classList.remove('opacity-0', '-translate-x-full');
+                home.classList.add('opacity-100', 'translate-x-0');
+            }
+        }
+
+        // 选择分类
+        function selectCategory(category, btn) {
+            document.querySelectorAll('.category-tag').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+
+            currentCategory = category;
+            
+            setTimeout(() => {
+                renderDish(category);
+                switchPage('result');
+            }, 300);
+        }
+
+        // 渲染菜品卡片
+        function renderDish(category) {
+            let filteredDishes = [];
+            if (category === '🎲 随便看看') {
+                filteredDishes = dishes;
+            } else {
+                filteredDishes = dishes.filter(d => d.category === category);
+            }
+
+            const dish = filteredDishes[Math.floor(Math.random() * filteredDishes.length)];
+            const container = document.getElementById('dish-card-container');
+            
+            let stars = "";
+            for(let i=1; i<=5; i++) {
+                if(i <= Math.floor(dish.rating)) {
+                    stars += "⭐";
+                } else if(i - 0.5 <= dish.rating) {
+                    stars += "✨";
+                }
+            }
+
+            container.innerHTML = `
+                <div class="card-enter flex-col flex flex-1">
+                    <div class="relative w-full h-72 rounded-[32px] overflow-hidden shadow-xl mb-6">
+                        <div class="absolute inset-0 bg-gradient-to-br ${dish.color} opacity-80"></div>
+                        <img src="/agent-py/static/source/images/placeholder.svg" alt="${dish.name}" class="w-full h-full object-cover mix-blend-overlay">
+                        <div class="absolute inset-0 flex items-center justify-center text-8xl">
+                            ${dish.emoji}
+                        </div>
+                        <div class="absolute bottom-4 left-6">
+                            <span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-white text-xs font-bold border border-white/30">
+                                ${dish.category}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="px-2">
+                        <div class="flex justify-between items-end mb-2">
+                            <h3 class="text-3xl font-bold text-gray-800">${dish.name}</h3>
+                            <div class="text-sm font-bold text-orange-500 mb-1">
+                                ${stars} <span class="ml-1 text-gray-400">${dish.rating}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            ${dish.tags.map(tag => `<span class="px-3 py-1 bg-gray-100 text-gray-500 text-xs rounded-lg font-medium"># ${tag}</span>`).join('')}
+                        </div>
+
+                        <div class="p-5 bg-orange-50/50 rounded-2xl border border-orange-100/50">
+                            <h4 class="text-xs font-bold text-orange-400 uppercase mb-2">Agent 推荐理由</h4>
+                            <p class="text-gray-700 leading-relaxed">
+                                "${dish.reason}"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 返回首页
+        function goBack() {
+            switchPage('home');
+            document.querySelectorAll('.category-tag').forEach(el => el.classList.remove('active'));
+        }
+
+        // ============ 聊天功能 ============
+
+        // 获取当前时间字符串
+        function getTimeStr() {
+            const now = new Date();
+            return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        }
+
+        // 添加用户消息气泡
+        function addUserMessage(text) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'msg-enter flex justify-end';
+            div.innerHTML = `
+                <div class="max-w-[75%]">
+                    <div class="bg-orange-400 text-white text-sm rounded-2xl rounded-br-md px-4 py-3 leading-relaxed shadow-sm">
+                        ${text}
+                    </div>
+                    <div class="text-right mt-1 text-[10px] text-gray-400">${getTimeStr()}</div>
+                </div>
+            `;
+            container.appendChild(div);
+            scrollChatBottom();
+        }
+
+        // 添加 Agent 消息气泡（可附带食物推荐卡片）
+        function addAgentMessage(text, dish) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'msg-enter flex justify-start';
+            
+            let cardHtml = '';
+            if (dish) {
+                cardHtml = `
+                    <div class="chat-food-card mt-2">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-3xl">${dish.emoji}</div>
+                            <div class="flex-1">
+                                <div class="text-sm font-bold text-gray-800">${dish.name}</div>
+                                <div class="text-xs text-gray-500 mt-0.5">⭐ ${dish.rating} · ${dish.category}</div>
+                                <div class="text-xs text-gray-600 mt-1.5 leading-relaxed">${dish.reason}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            div.innerHTML = `
+                <div class="max-w-[80%]">
+                    <div class="flex items-start space-x-2">
+                        <div class="w-8 h-8 flex-none rounded-full bg-orange-100 flex items-center justify-center text-base shadow-sm mt-1">🤖</div>
+                        <div>
+                            <div class="bg-gray-100 text-gray-800 text-sm rounded-2xl rounded-bl-md px-4 py-3 leading-relaxed shadow-sm">
+                                ${text}
+                                ${cardHtml}
+                            </div>
+                            <div class="mt-1 text-[10px] text-gray-400">${getTimeStr()}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(div);
+            scrollChatBottom();
+        }
+
+        // 滚动消息到底部
+        function scrollChatBottom() {
+            const container = document.getElementById('chat-messages');
+            setTimeout(() => {
+                container.scrollTop = container.scrollHeight;
+            }, 50);
+        }
+
+        // 根据用户输入匹配推荐菜品
+        function getRecommendedDish(text) {
+            const t = text.toLowerCase();
+            
+            if (t.includes('辣') || t.includes('麻辣') || t.includes('香锅') || t.includes('火')) {
+                return dishes.find(d => d.name === '麻辣香锅') || dishes[0];
+            }
+            if (t.includes('清淡') || t.includes('去火') || t.includes('粥') || t.includes('汤') || t.includes('养生')) {
+                return dishes.find(d => d.name === '白粥配小菜') || dishes[6];
+            }
+            if (t.includes('面') || t.includes('面条') || t.includes('拉面') || t.includes('汤面')) {
+                return dishes.find(d => d.name === '红烧牛肉面') || dishes[4];
+            }
+            if (t.includes('减脂') || t.includes('沙拉') || t.includes('健康') || t.includes('轻食') || t.includes('减肥')) {
+                return dishes.find(d => d.name === '鸡胸肉沙拉') || dishes[2];
+            }
+            return null;
+        }
+
+        // Agent 自动回复逻辑
+        function agentReply(userText) {
+            const dish = getRecommendedDish(userText);
+            const t = userText.toLowerCase();
+
+            if (dish) {
+                addAgentMessage(`好嘞！根据你的口味，我强烈推荐 **${dish.name}** 👇`, dish);
+            } else if (t.includes('随便') || t.includes('随机') || t.includes('都行') || t.includes('看看') || t === '') {
+                const randomDish = dishes[Math.floor(Math.random() * dishes.length)];
+                addAgentMessage('那我来帮你随机选一个！🎲', randomDish);
+            } else {
+                const suggestions = [
+                    '听起来不错！你想吃辣的、清淡的，还是来点面食？😊',
+                    '好呀！你可以试试我们的分类推荐：🔥直接推荐、🥗减脂轻食、🍜暖胃汤面、🍲清淡去火，或者让我帮你🎲随便看看！',
+                    '让我帮你想想……你偏爱辣味、清淡还是浓郁口味的呢？🤔'
+                ];
+                const msg = suggestions[Math.floor(Math.random() * suggestions.length)];
+                addAgentMessage(msg);
+            }
+        }
+
+        // 打开聊天对话框（从下向上滑入）
+        function openChat() {
+            if (isChatOpen) return;
+            
+            const chatPage = document.getElementById('chat-page');
+            chatPage.classList.remove('hidden');
+            chatPage.style.animation = 'none';
+            void chatPage.offsetWidth;
+            chatPage.classList.add('chat-slide-up');
+            
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('result-page').classList.add('hidden');
+            
+            isChatOpen = true;
+        }
+
+        // 关闭聊天对话框（滑出后返回首页）
+        function closeChat() {
+            const chatPage = document.getElementById('chat-page');
+            chatPage.classList.remove('chat-slide-up');
+            chatPage.classList.add('chat-slide-down');
+            
+            setTimeout(() => {
+                chatPage.classList.add('hidden');
+                chatPage.classList.remove('chat-slide-down');
+                chatPage.style.animation = '';
+                
+                document.getElementById('chat-messages').innerHTML = '';
+                document.getElementById('home-page').classList.remove('hidden');
+                
+                isChatOpen = false;
+            }, 350);
+        }
+
+        // 底部输入栏 - 发送
+        function handleSend() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            
+            if (!text) {
+                showToast('请输入你想吃的美食');
+                return;
+            }
+
+            if (!isChatOpen) {
+                openChat();
+                setTimeout(() => {
+                    addUserMessage(text);
+                    setTimeout(() => agentReply(text), 400);
+                }, 400);
+            } else {
+                addUserMessage(text);
+                setTimeout(() => agentReply(text), 400);
+            }
+            
+            input.value = '';
+        }
+
+        // 回车发送
+        document.addEventListener('DOMContentLoaded', function() {
+            const input = document.getElementById('chat-input');
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSend();
+                }
+            });
+        });
+
+        // Toast 提示
+        function showToast(msg) {
+            const existing = document.querySelector('.toast-msg');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast-msg fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 px-5 py-3 bg-gray-800/85 text-white text-sm font-medium rounded-2xl shadow-xl backdrop-blur-sm transition-all duration-300';
+            toast.style.pointerEvents = 'none';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, -50%) scale(0.9)';
+                setTimeout(() => toast.remove(), 300);
+            }, 1500);
+        }
+
+        // 刷新结果
+        function refreshResult() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('refresh-spin');
+            
+            const card = document.querySelector('.card-enter');
+            if (card) {
+                card.style.transition = "all 0.3s ease";
+                card.style.opacity = "0";
+                card.style.transform = "translateX(-20px)";
+            }
+
+            setTimeout(() => {
+                renderDish(currentCategory);
+                icon.classList.remove('refresh-spin');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
