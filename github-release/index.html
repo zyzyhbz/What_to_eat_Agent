@@ -7,20 +7,12 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{min-height:100vh;background:#f1f3f4;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif}
-
 .app{max-width:880px;min-height:100vh;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(0,0,0,.05);display:flex;flex-direction:column}
-
-/* ===== TOP BAR ===== */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #f0f0f0;flex-shrink:0}
 .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
 .logo-icon{width:38px;height:38px;border-radius:50%;background:#fff3e0;display:flex;align-items:center;justify-content:center;font-size:20px}
 .logo-text{font-size:17px;font-weight:700;color:#1f2937}
-.view-hint{font-size:13px;color:#9ca3af}
-
-/* ===== BODY AREA (scrollable) ===== */
 .body-area{flex:1;display:flex;flex-direction:column;overflow-y:auto}
-
-/* ===== HOME VIEW ===== */
 .home-view{padding:28px 32px 20px}
 .home-header{text-align:center;margin-bottom:32px}
 .home-avatar{width:72px;height:72px;border-radius:50%;background:#fff3e0;display:inline-flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:10px;box-shadow:inset 0 2px 6px rgba(0,0,0,.04);animation:bounce 2.5s infinite}
@@ -32,75 +24,34 @@ html,body{min-height:100vh;background:#f1f3f4;font-family:"PingFang SC","Microso
 .cat-tag{padding:10px 20px;border-radius:100px;background:#f3f4f6;color:#374151;font-size:14px;font-weight:500;border:none;cursor:pointer;transition:all .15s}
 .cat-tag:hover{background:#e5e7eb}
 .cat-tag:active{transform:scale(.96)}
-.cat-tag.sel{background:linear-gradient(135deg,#ff7e5f,#feb47b);color:#fff;box-shadow:0 6px 20px rgba(255,126,95,.3)}
 .tip-card{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#fff7ed;border-radius:14px;border:1px solid #ffedd5}
 .tip-icon{font-size:28px}
 .tip-title{font-size:14px;font-weight:700;color:#c2410c}
 .tip-desc{font-size:12px;color:#ea580c;margin-top:2px}
-
-/* ===== RESULT VIEW ===== */
-.result-view{padding:20px 32px 20px;display:none}
-.result-view.show{display:block}
-.back-btn{display:inline-flex;align-items:center;gap:4px;color:#6b7280;font-size:14px;font-weight:500;background:none;border:none;cursor:pointer;padding:4px 0;margin-bottom:18px}
-.back-btn:hover{color:#f97316}
-.back-arrow{font-size:20px}
-.result-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
-.dish-banner{width:100%;aspect-ratio:4/3;border-radius:18px;background:linear-gradient(135deg,#fff3e0,#ffe0b2);display:flex;align-items:center;justify-content:center;font-size:90px;position:relative;box-shadow:0 6px 24px rgba(0,0,0,.05)}
-.dish-badge{position:absolute;bottom:12px;left:14px;padding:4px 12px;border-radius:100px;background:rgba(255,255,255,.45);color:#fff;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(4px)}
-.dish-name-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4px}
-.dish-name{font-size:26px;font-weight:700;color:#1f2937}
-.dish-price{font-size:20px;font-weight:700;color:#f97316}
-.dish-meta{font-size:13px;color:#9ca3af;margin-bottom:14px}
-.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
-.tag{padding:4px 10px;background:#f3f4f6;color:#6b7280;font-size:12px;border-radius:7px}
-.rec-card{padding:16px 18px;background:#fff7ed;border-radius:12px;border:1px solid #ffedd5}
-.rec-label{font-size:11px;font-weight:700;color:#f97316;margin-bottom:4px}
-.rec-text{font-size:14px;color:#374151;line-height:1.65}
-.ingr{font-size:12px;color:#9ca3af;margin-top:12px}
-.act-bar{margin-top:24px;display:flex;gap:12px}
-.act-pri{padding:11px 24px;border-radius:12px;background:linear-gradient(135deg,#f97316,#f59e0b);color:#fff;font-size:14px;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(249,115,22,.15);transition:all .15s}
-.act-pri:hover{box-shadow:0 6px 20px rgba(249,115,22,.25)}
-.act-pri:active{transform:scale(.97)}
-.act-sec{padding:11px 20px;border-radius:12px;background:#f3f4f6;color:#6b7280;font-size:14px;font-weight:500;border:none;cursor:pointer;transition:all .15s}
-.act-sec:hover{background:#e5e7eb}
-.spin{animation:spin .45s}
-@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.fade{animation:fadeIn .4s}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-/* ===== CHAT VIEW ===== */
 .chat-view{flex:1;display:none;flex-direction:column}
 .chat-view.show{display:flex}
+.chat-cats{display:flex;flex-wrap:wrap;gap:8px;padding:12px 32px;border-bottom:1px solid #f0f0f0;flex-shrink:0}
+.chat-cat-tag{padding:6px 14px;border-radius:100px;background:#f3f4f6;color:#6b7280;font-size:12px;font-weight:500;border:none;cursor:pointer;transition:all .15s;white-space:nowrap}
+.chat-cat-tag:hover{background:#e5e7eb}
+.chat-cat-tag:active{transform:scale(.96)}
 .chat-msgs{flex:1;overflow-y:auto;padding:18px 32px 8px}
 .chat-msgs::-webkit-scrollbar{width:5px}
 .chat-msgs::-webkit-scrollbar-track{background:transparent}
 .chat-msgs::-webkit-scrollbar-thumb{background:#ddd;border-radius:10px}
-
-.msg-wrap{animation:msgIn .3s}
+.msg-wrap{animation:msgIn .3s;margin-bottom:14px}
 @keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.msg-user{display:flex;justify-content:flex-end;margin-bottom:14px}
+.msg-user{display:flex;justify-content:flex-end}
 .msg-user .bub{max-width:60%;background:linear-gradient(135deg,#f97316,#f59e0b);color:#fff;padding:10px 16px;border-radius:18px 18px 4px 18px;font-size:14px;line-height:1.55;box-shadow:0 2px 8px rgba(249,115,22,.1)}
 .msg-user .tm{text-align:right;margin-top:3px;font-size:11px;color:#d1d5db}
-.msg-agent{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.msg-agent{display:flex;align-items:flex-start;gap:10px}
 .msg-agent .ava{width:34px;height:34px;border-radius:50%;background:#fff3e0;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
 .msg-agent .bub{max-width:65%;background:#f3f4f6;color:#1f2937;padding:10px 16px;border-radius:18px 18px 18px 4px;font-size:14px;line-height:1.55}
 .msg-agent .tm{font-size:11px;color:#d1d5db;margin-top:3px;margin-left:44px}
-.fc{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;margin-top:8px}
-.fc-row{display:flex;gap:10px;align-items:flex-start}
-.fc-emoji{font-size:32px;flex-shrink:0}
-.fc-name{font-size:14px;font-weight:700;color:#1f2937}
-.fc-meta{font-size:11px;color:#9ca3af;margin-top:2px}
-.fc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.fc-tg{padding:2px 7px;background:#dcfce7;color:#16a34a;font-size:10px;border-radius:5px}
-.fc-to{padding:2px 7px;background:#fff7ed;color:#ea580c;font-size:10px;border-radius:5px}
-.fc-reason{font-size:12px;color:#6b7280;margin-top:5px;line-height:1.5}
 .typing{display:inline-flex;align-items:center;gap:4px;padding:3px 0}
 .typing span{width:7px;height:7px;background:#d1d5db;border-radius:50%;animation:dot 1.4s infinite both}
 .typing span:nth-child(2){animation-delay:.2s}
 .typing span:nth-child(3){animation-delay:.4s}
 @keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.3}40%{transform:scale(1);opacity:1}}
-
-/* ===== INPUT (always visible at bottom) ===== */
 .input-bar{display:flex;align-items:center;gap:12px;padding:14px 32px 18px;border-top:1px solid #f0f0f0;background:#fff;flex-shrink:0}
 .input-wrap{flex:1}
 .input-wrap input{width:100%;height:44px;padding:0 16px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:12px;font-size:14px;color:#1f2937;outline:none;transition:all .15s}
@@ -109,196 +60,83 @@ html,body{min-height:100vh;background:#f1f3f4;font-family:"PingFang SC","Microso
 .send-btn{padding:0 24px;height:44px;border-radius:12px;background:linear-gradient(135deg,#f97316,#f59e0b);border:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 3px 12px rgba(249,115,22,.15);transition:all .15s}
 .send-btn:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(249,115,22,.25)}
 .send-btn:active{transform:scale(.97)}
-
-/* ===== TOAST ===== */
-.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:200;padding:11px 26px;background:rgba(0,0,0,.75);color:#fff;font-size:14px;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .3s}
-.toast.on{opacity:1}
-b,strong{font-weight:700}
-
-/* ===== RESPONSIVE ===== */
-@media(max-width:768px){
-  .topbar,.home-view,.result-view,.chat-msgs,.input-bar{padding-left:18px;padding-right:18px}
-  .result-layout{grid-template-columns:1fr;gap:20px}
-  .dish-banner{aspect-ratio:16/9;font-size:66px}
-  .msg-user .bub,.msg-agent .bub{max-width:85%}
-}
+.send-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+@media(max-width:768px){.topbar,.home-view,.chat-cats,.chat-msgs,.input-bar{padding-left:18px;padding-right:18px}.msg-user .bub,.msg-agent .bub{max-width:85%}}
 </style>
 </head>
 <body>
-
 <div class="app">
-
-<!-- ===== TOP BAR ===== -->
 <div class="topbar">
-  <div class="logo" onclick="showView('home')">
-    <div class="logo-icon">🤖</div>
-    <span class="logo-text">ChiShenMe</span>
-  </div>
-  <span class="view-hint" id="view-hint">💬 下方输入框直接对话</span>
+  <div class="logo" onclick="showView('home')"><div class="logo-icon">🤖</div><span class="logo-text">ChiShenMe</span></div>
 </div>
-
-<!-- ===== SCROLLABLE BODY ===== -->
 <div class="body-area">
-
-  <!-- HOME -->
   <div class="home-view" id="home-view">
     <div class="home-header"><div class="home-avatar">🤖</div><div class="home-title">ChiShenMe</div><div class="home-subtitle">今天想吃点什么呢？</div></div>
     <div class="cats-label">快捷分类</div>
     <div class="cats-row" id="cats-row"></div>
     <div class="tip-card"><span class="tip-icon">💡</span><div><div class="tip-title">美食小贴士</div><div class="tip-desc">均衡饮食能让你心情更愉快哦！</div></div></div>
   </div>
-
-  <!-- RESULT -->
-  <div class="result-view" id="result-view"></div>
-
-  <!-- CHAT -->
   <div class="chat-view" id="chat-view">
+    <div class="chat-cats" id="chat-cats-row"></div>
     <div class="chat-msgs" id="chat-msgs"></div>
   </div>
-
-</div><!-- /body-area -->
-
-<!-- ===== INPUT (always visible) ===== -->
-<div class="input-bar">
-  <div class="input-wrap"><input id="chat-input" type="text" placeholder="告诉我你想吃什么… 直接说「直接推荐」我帮你选～" autocomplete="off"/></div>
-  <button class="send-btn" onclick="sendMsg()">发送</button>
 </div>
-
-</div><!-- /app -->
-
-<div class="toast" id="toast-el"></div>
-
+<div class="input-bar"><div class="input-wrap"><input id="user-input" type="text" placeholder="告诉我你想吃什么… 直接说「直接推荐」我帮你选～" autocomplete="off"/></div><button class="send-btn" id="send-btn" onclick="sendMsg()">发送</button></div>
+</div>
 <script>
-var KB=[
-  {id:"canteen_001",name:"清蒸龙利鱼套餐",loc:"食堂",stall:"第一食堂3号窗口",meal:"午餐,晚餐",price:12,taste:["清淡","咸香"],health:["减脂","高蛋白","低脂"],avoid:[],ingr:["龙利鱼","西兰花","杂粮饭"],cal:420,reason:"高蛋白低脂，适合减脂期，鱼肉嫩滑不油腻",emoji:"🐟",cat:"🥗 减脂轻食"},
-  {id:"canteen_002",name:"番茄牛腩面",loc:"食堂",stall:"第二食堂面食档口",meal:"午餐,晚餐",price:15,taste:["酸甜","咸香"],health:["暖胃","高蛋白"],avoid:[],ingr:["牛腩","番茄","手工面","青菜"],cal:580,reason:"酸甜浓郁，热汤暖胃，天气凉的时候来一碗很舒服",emoji:"🍜",cat:"🍜 暖胃汤面"},
-  {id:"canteen_003",name:"麻辣香锅（自选）",loc:"食堂",stall:"第三食堂香锅区",meal:"午餐,晚餐",price:18,taste:["麻辣","重口"],health:[],avoid:["辛辣","油腻"],ingr:["自选肉类","丸滑","蔬菜","辣椒","花椒"],cal:750,reason:"嗜辣星人的快乐，食材自选自由度超高",emoji:"🥘",cat:"🌶️ 重口过瘾"},
-  {id:"canteen_004",name:"冬瓜排骨汤+杂粮饭",loc:"食堂",stall:"第一食堂炖品窗口",meal:"午餐,晚餐",price:10,taste:["清淡","咸香"],health:["去火","暖胃","膳食纤维"],avoid:[],ingr:["排骨","冬瓜","薏米","杂粮饭"],cal:380,reason:"清热去火，汤鲜味醇，搭配杂粮饭营养均衡",emoji:"🍲",cat:"🍲 清淡去火"},
-  {id:"canteen_005",name:"韩式拌饭（少酱版）",loc:"食堂",stall:"第四食堂韩餐窗口",meal:"午餐,晚餐",price:13,taste:["酸甜","微辣"],health:["减脂","膳食纤维"],avoid:[],ingr:["鸡胸肉","菠菜","胡萝卜","豆芽","藜麦饭"],cal:450,reason:"蔬菜种类丰富，少酱版热量友好，减脂解馋首选",emoji:"🍚",cat:"🥗 减脂轻食"},
-  {id:"nearby_001",name:"鸡胸肉暖沙拉",loc:"周边",stall:"校门口轻食店·沙拉自选",meal:"午餐,晚餐",price:22,taste:["清淡","酸甜"],health:["减脂","高蛋白","低GI"],avoid:[],ingr:["鸡胸肉","混合生菜","小番茄","玉米粒","油醋汁"],cal:350,reason:"温热的沙拉对肠胃友好，高蛋白饱腹感强",emoji:"🥗",cat:"🥗 减脂轻食"},
-  {id:"nearby_002",name:"螺蛳粉（微辣）",loc:"周边",stall:"校外小街·柳州螺蛳粉",meal:"午餐,晚餐,夜宵",price:12,taste:["酸辣","重口"],health:[],avoid:["辛辣","油腻"],ingr:["米粉","酸笋","花生","腐竹","螺蛳汤"],cal:650,reason:"酸辣上头，周边人气王，微辣版过瘾又不会太刺激",emoji:"🍜",cat:"🌶️ 重口过瘾"},
-  {id:"nearby_003",name:"红枣枸杞乌鸡汤",loc:"周边",stall:"校外小巷·滋补炖品店",meal:"晚餐,夜宵",price:16,taste:["清淡","咸香"],health:["暖胃","去火","补气血"],avoid:[],ingr:["乌鸡","红枣","枸杞","姜片"],cal:320,reason:"药膳炖品，适合熬夜后恢复，喝完浑身暖和",emoji:"🍲",cat:"🍲 清淡去火"},
-  {id:"takeout_001",name:"杂粮煎饼（薄脆少酱）",loc:"外卖",stall:"线上·老山东煎饼",meal:"早餐,午餐,晚餐",price:9,taste:["咸香"],health:["低GI","膳食纤维"],avoid:[],ingr:["杂粮面糊","鸡蛋","生菜","薄脆","甜面酱"],cal:380,reason:"杂粮煎饼饱腹不升糖，备注少酱更健康",emoji:"🥞",cat:"🥗 减脂轻食"},
-  {id:"takeout_002",name:"冬阴功海鲜汤粉",loc:"外卖",stall:"线上·泰式小馆",meal:"午餐,晚餐",price:25,taste:["酸辣","咸香"],health:["高蛋白","低脂"],avoid:["辛辣"],ingr:["米粉","虾","青口贝","蘑菇","冬阴功酱"],cal:480,reason:"酸辣开胃，海鲜丰富，冬阴功汤底比想象中更低脂",emoji:"🦐",cat:"🔥 直接推荐"}
-];
-var CATS=['🔥 直接推荐','🥗 减脂轻食','🍜 暖胃汤面','🍲 清淡去火','🌶️ 重口过瘾','🎲 随便看看'];
-var curFilt=null,chatOpen=false,chatHist=[];
-
-function parseIntent(t){
-  t=t.toLowerCase();var f={};
-  if(/早餐|早饭/.test(t))f.meal_time='早餐';else if(/午餐|午饭|中午/.test(t))f.meal_time='午餐';else if(/晚餐|晚饭/.test(t))f.meal_time='晚餐';else if(/夜宵/.test(t))f.meal_time='夜宵';
-  if(/清淡|不辣/.test(t))f.taste='清淡';else if(/麻辣|香锅|辣/.test(t))f.taste='麻辣';else if(/酸甜|酸/.test(t))f.taste='酸甜';
-  if(/减脂|减肥|瘦|沙拉|低卡|低脂/.test(t))f.health_goal='减脂';else if(/增肌|蛋白/.test(t))f.health_goal='增肌';else if(/上火|去火|清热/.test(t))f.health_goal='去火';else if(/暖胃|暖|热汤/.test(t))f.health_goal='暖胃';
-  var av=[];if(/不.*辣|别.*辣|怕.*辣/.test(t))av.push('辛辣');if(/不.*油|腻/.test(t))av.push('油腻');if(av.length)f.avoid=av;
-  if(/面|粉|拉面/.test(t))f.food_type='面食';else if(/饭|拌饭/.test(t))f.food_type='米饭类';else if(/汤|炖/.test(t))f.food_type='汤品';
-  if(/食堂/.test(t))f.location='食堂';else if(/外卖/.test(t))f.location='外卖';else if(/校外|周边|外面/.test(t))f.location='周边';
-  if(/新|没吃过|试试/.test(t))f.novelty=true;
-  return{has:Object.keys(f).length>0,filters:f};
-}
-function retrieve(fl){
-  var r=KB.slice();
-  if(fl.health_goal){var hf=r.filter(function(d){return d.health.some(function(t){return t.indexOf(fl.health_goal)>=0||fl.health_goal.indexOf(t)>=0})});if(hf.length)r=hf}
-  if(fl.taste){var tf=r.filter(function(d){return d.taste.some(function(t){return t.indexOf(fl.taste)>=0||fl.taste.indexOf(t)>=0})});if(tf.length)r=tf}
-  if(fl.location){var lf=r.filter(function(d){return d.loc===fl.location});if(lf.length)r=lf}
-  if(fl.meal_time){var mf=r.filter(function(d){return d.meal.indexOf(fl.meal_time)>=0});if(mf.length)r=mf}
-  if(fl.food_type){var ff=[];r.forEach(function(d){var ft=fl.food_type;if(ft==='面食'&&(d.name.indexOf('面')>=0||d.name.indexOf('粉')>=0))ff.push(d);else if(ft==='米饭类'&&d.name.indexOf('饭')>=0)ff.push(d);else if(ft==='汤品'&&d.name.indexOf('汤')>=0)ff.push(d);else ff.push(d)});if(ff.length)r=ff}
-  if(fl.avoid)r=r.filter(function(d){return!d.avoid.some(function(a){return fl.avoid.indexOf(a)>=0})});
-  if(fl.novelty){var nv=r.filter(function(d){return d.id.indexOf('nearby')===0||d.id.indexOf('takeout')===0});if(nv.length)r=nv}
-  return r;
-}
-(function init(){
-  var row=document.getElementById('cats-row');
-  CATS.forEach(function(c){
-    var b=document.createElement('button');b.className='cat-tag';b.textContent=c;
-    b.onclick=function(){pickCat(c,b)};row.appendChild(b);
-  });
+var DIFY_URL='https://api.dify.ai/v1';
+var DIFY_KEY='app-mJEy9lj1WzmNUizWekvZVHG0';
+var CONV_ID=localStorage.getItem('dify_conv_id')||'';
+var chatOpen=false,abortCtrl=null;
+var CATS=[{l:'🔥 直接推荐',m:'直接推荐'},{l:'🥗 减脂轻食',m:'帮我推荐减脂轻食的菜品'},{l:'🍜 暖胃汤面',m:'帮我推荐暖胃的汤面'},{l:'🍲 清淡去火',m:'最近上火，想吃清淡的'},{l:'🌶️ 重口过瘾',m:'帮我推荐重口味麻辣的'},{l:'🎲 随便看看',m:'随便来一个推荐'}];
+(function i(){
+  function r(id,fn){var e=document.getElementById(id);CATS.forEach(function(c){var b=document.createElement('button');b.className=id==='cats-row'?'cat-tag':'chat-cat-tag';b.textContent=c.l;b.onclick=function(){fn(c)};e.appendChild(b)});}
+  r('cats-row',function(c){showView('chat');sendMsg(c.m)});
+  r('chat-cats-row',function(c){sendMsg(c.m)});
+  document.getElementById('user-input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendMsg();}});
 })();
-function pickCat(cat,btn){
-  var ts=document.querySelectorAll('.cat-tag');for(var i=0;i<ts.length;i++)ts[i].classList.remove('sel');
-  btn.classList.add('sel');
-  var f={};
-  if(cat==='🔥 直接推荐')f={};else if(cat==='🥗 减脂轻食')f={health_goal:'减脂'};
-  else if(cat==='🍜 暖胃汤面')f={health_goal:'暖胃',food_type:'面食'};
-  else if(cat==='🍲 清淡去火')f={health_goal:'去火',taste:'清淡'};
-  else if(cat==='🌶️ 重口过瘾')f={taste:'麻辣'};
-  curFilt=f;showResult(f);showView('result');
-}
-
-/* ===== VIEW SWITCH ===== */
 function showView(v){
-  var h=document.getElementById('home-view'),r=document.getElementById('result-view'),c=document.getElementById('chat-view');
-  var body=document.querySelector('.body-area'),hint=document.getElementById('view-hint');
-  h.style.display='none';r.classList.remove('show');c.classList.remove('show');chatOpen=false;
-  body.style.overflowY='auto';
-  if(v==='home'){h.style.display='';hint.textContent='💬 下方输入框直接对话';
-    var ts=document.querySelectorAll('.cat-tag');for(var i=0;i<ts.length;i++)ts[i].classList.remove('sel');curFilt=null;
-  }else if(v==='result'){r.classList.add('show');hint.textContent='📋 查看推荐结果';
-  }else if(v==='chat'){c.classList.add('show');chatOpen=true;hint.textContent='💬 对话中 — 点 ChiShenMe 返回首页';
-    body.style.overflowY='hidden';
-    document.getElementById('chat-input').focus();
-  }
+  var h=document.getElementById('home-view'),cv=document.getElementById('chat-view'),bd=document.querySelector('.body-area');
+  if(v==='home'){h.style.display='';cv.classList.remove('show');chatOpen=false;bd.style.overflowY='auto';}
+  else{h.style.display='none';cv.classList.add('show');chatOpen=true;bd.style.overflowY='hidden';document.getElementById('user-input').focus();
+    if(!document.getElementById('chat-msgs').children.length)addA('嗨！我是你的AI美食向导，专治"今天吃什么"这个世纪难题 😋\n\n你可以直接告诉我你的状态或口味，比如：\n• "最近上火，想吃清淡的"\n• "我在减脂，帮我找低卡午餐"\n\n要是懒得想，直接说「直接推荐」，我马上帮你安排～');}
 }
-function showResult(fl){
-  var rs=retrieve(fl),d=rs.length?rs[Math.floor(Math.random()*Math.min(rs.length,5))]:null;
-  var c=document.getElementById('result-view');
-  if(!d){c.innerHTML='<button class="back-btn" onclick="showView(\'home\')"><span class="back-arrow">‹</span> 返回首页</button><div style="padding:60px;text-align:center;color:#9ca3af;font-size:16px">暂无匹配菜品 😅</div>';return}
-  var ts=(d.taste||[]).concat(d.health||[]);
-  c.innerHTML='<button class="back-btn" onclick="showView(\'home\')"><span class="back-arrow">‹</span> 返回首页</button><div class="result-layout fade"><div class="dish-banner">'+d.emoji+'<div class="dish-badge">'+d.loc+' · '+d.cat+'</div></div><div class="dish-info"><div class="dish-name-row"><div class="dish-name">'+d.name+'</div><div class="dish-price">¥'+d.price+'</div></div><div class="dish-meta">📍 '+d.stall+' · 🔥 '+d.cal+'千卡</div><div class="tag-row">'+ts.slice(0,4).map(function(t){return'<span class="tag"># '+t+'</span>'}).join('')+'</div><div class="rec-card"><div class="rec-label">推荐理由</div><div class="rec-text">"'+d.reason+'"</div></div><div class="ingr">🥬 食材：'+d.ingr.join('、')+'</div><div class="act-bar"><button class="act-pri" onclick="refresh()"><span id="ref-icon">🔄</span> 换一个</button><button class="act-sec" onclick="showView(\'home\')">返回首页</button></div></div></div>';
-  document.querySelector('.body-area').scrollTop=0;
+function sendMsg(msg){
+  var text=msg||document.getElementById('user-input').value.trim();
+  if(!text)return;
+  if(!chatOpen)showView('chat');
+  addU(text);call(text);
+  if(!msg)document.getElementById('user-input').value='';
 }
-function refresh(){
-  var i=document.getElementById('ref-icon');i.classList.add('spin');
-  var el=document.querySelector('.result-layout');if(el){el.style.opacity='0';el.style.transform='translateY(8px)';el.style.transition='all .25s'}
-  setTimeout(function(){showResult(curFilt);i.classList.remove('spin')},280);
+async function call(query){
+  document.getElementById('send-btn').disabled=true;addTyp();
+  try{
+    if(abortCtrl)abortCtrl.abort();abortCtrl=new AbortController();
+    var body={query:query,user:'web',response_mode:'streaming',inputs:{}};
+    if(CONV_ID)body.conversation_id=CONV_ID;
+    var resp=await fetch(DIFY_URL+'/chat-messages',{method:'POST',headers:{'Authorization':'Bearer '+DIFY_KEY,'Content-Type':'application/json'},body:JSON.stringify(body),signal:abortCtrl.signal});
+    if(!resp.ok){var et='';try{et=await resp.text()}catch(e){}throw new Error('HTTP '+resp.status+(et?' — '+et.substring(0,80):''));}
+    remTyp();var ad=creS();
+    var reader=resp.body.getReader(),dec=new TextDecoder(),buf='',full='';
+    while(true){var r=await reader.read();if(r.done)break;buf+=dec.decode(r.value,{stream:true});var ls=buf.split('\n');buf=ls.pop()||'';
+      for(var i=0;i<ls.length;i++){var l=ls[i].trim();if(!l.startsWith('data:'))continue;
+        try{var ev=JSON.parse(l.substring(5).trim());if(ev.event==='message'||ev.event==='agent_message'){full+=(ev.answer||'');updB(ad,full);}
+        if(ev.event==='message_end'){CONV_ID=ev.conversation_id||CONV_ID;localStorage.setItem('dify_conv_id',CONV_ID);}
+        if(ev.event==='error')updB(ad,'⚠️ '+(ev.message||'未知错误'));}catch(e){}}}
+    if(!full)updB(ad,'（Agent 未返回内容，请检查工作流是否正常运行）');updT(ad);
+  }catch(e){remTyp();if(e.name!=='AbortError')addA('⚠️ 请求失败：'+e.message);}
+  finally{document.getElementById('send-btn').disabled=false;}
 }
-
-/* ===== CHAT ===== */
 function tm(){var d=new Date();return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
-function addMsg(role,text,dishArr){
-  var c=document.getElementById('chat-msgs'),wrap=document.createElement('div');wrap.className='msg-wrap';
-  if(role==='user')wrap.innerHTML='<div class="msg-user"><div style="max-width:60%"><div class="bub">'+esc(text)+'</div><div class="tm">'+tm()+'</div></div></div>';
-  else{
-    var cards='';if(dishArr&&dishArr.length)cards=dishArr.map(function(d){return'<div class="fc"><div class="fc-row"><div class="fc-emoji">'+d.emoji+'</div><div style="flex:1"><div class="fc-name">'+d.name+'</div><div class="fc-meta">📍 '+d.stall+' · 💰 ¥'+d.price+' · 🔥 '+d.cal+'千卡</div><div class="fc-tags">'+(d.health_tags||[]).slice(0,2).map(function(t){return'<span class="fc-tg">'+t+'</span>'}).join('')+(d.taste_tags||[]).slice(0,2).map(function(t){return'<span class="fc-to">'+t+'</span>'}).join('')+'</div><div class="fc-reason">💡 '+d.reason+'</div></div></div></div>'}).join('');
-    wrap.innerHTML='<div class="msg-agent"><div class="ava">🤖</div><div style="flex:1;min-width:0"><div class="bub">'+fmt(text)+cards+'</div><div class="tm">'+tm()+'</div></div></div>';
-  }
-  c.appendChild(wrap);chatHist.push({role:role,content:text,dishes:dishArr||null});c.scrollTop=c.scrollHeight;
-}
-function addTyping(){
-  var c=document.getElementById('chat-msgs'),d=document.createElement('div');d.id='typing';d.className='msg-wrap';
-  d.innerHTML='<div class="msg-agent"><div class="ava">🤖</div><div class="bub"><div class="typing"><span></span><span></span><span></span></div></div></div>';
-  c.appendChild(d);c.scrollTop=c.scrollHeight;
-}
-function delTyping(){var e=document.getElementById('typing');if(e)e.remove()}
-function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-function fmt(t){return t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
-function think(text){
-  var it=parseIntent(text),dc=/直接推荐|随便推荐|随便来|你推荐|帮我选/.test(text.toLowerCase());
-  if(!it.has&&!dc)return{type:'guide',text:guide(text)};
-  var fl=it.filters;if(dc&&!it.has){var ht=chatHist.map(function(h){return h.content}).join(' ');var hi=parseIntent(ht);if(hi.has)fl=hi.filters}
-  var rs=retrieve(fl);if(!rs.length)return{type:'guide',text:'唔…目前没找到完全匹配的菜品 😅 试试放宽条件？'};
-  var tp=rs.slice(0,3),txt='帮你筛了最合适的 👇\n\n';
-  tp.forEach(function(d){txt+=d.emoji+' <b>'+d.name+'</b>｜'+d.stall+'｜¥'+d.price+'<br>→ '+d.reason+'<br><br>'});
-  txt+='看你想吃哪个？';
-  return{type:'rec',text:txt,dishes:tp.map(function(d){return{emoji:d.emoji,name:d.name,stall:d.stall,price:d.price,cal:d.cal,reason:d.reason,health_tags:d.health,taste_tags:d.taste}})}
-}
-function guide(text){
-  var g=[];t=text.toLowerCase();
-  if(!/口味|辣|清淡|酸甜/.test(t)&&!/随便|都行/.test(t))g.push('想吃<b>清淡</b>还是<b>重口味</b>？');
-  if(!/食堂|外卖|周边/.test(t))g.push('想去<b>食堂、校外</b>还是叫<b>外卖</b>？');
-  if(!/减|瘦|上火|暖/.test(t)&&!/随便|都行/.test(t))g.push('有健康目标吗？<b>减脂/去火/暖胃</b>？');
-  if(!g.length)return'可以告诉我口味、地点或健康目标～<br><br>懒得想就说<b>「直接推荐」</b>，我马上安排 😋';
-  return g.slice(0,2).join('<br><br>')+'<br><br>懒得想就说<b>「直接推荐」</b>哦～ 😋';
-}
-function sendMsg(){
-  var inp=document.getElementById('chat-input'),text=inp.value.trim();
-  if(!text){toast('请输入你想吃的美食～');return}
-  if(!chatOpen){showView('chat');setTimeout(function(){addMsg('user',text);reply(text)},300)}
-  else{addMsg('user',text);reply(text)}
-  inp.value='';
-}
-function reply(text){addTyping();setTimeout(function(){delTyping();var r=think(text);addMsg('agent',r.text,r.type==='rec'?r.dishes:null)},620+Math.random()*700)}
-function toast(m){var e=document.getElementById('toast-el');e.textContent=m;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1400)}
-document.getElementById('chat-input').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();sendMsg()}});
+function addU(t){var c=document.getElementById('chat-msgs'),d=document.createElement('div');d.className='msg-wrap';d.innerHTML='<div class="msg-user"><div style="max-width:60%"><div class="bub">'+esc(t)+'</div><div class="tm">'+tm()+'</div></div></div>';c.appendChild(d);c.scrollTop=c.scrollHeight;}
+function addA(t){var c=document.getElementById('chat-msgs'),d=document.createElement('div');d.className='msg-wrap';d.innerHTML='<div class="msg-agent"><div class="ava">🤖</div><div style="flex:1;min-width:0"><div class="bub">'+fmt(t)+'</div><div class="tm">'+tm()+'</div></div></div>';c.appendChild(d);c.scrollTop=c.scrollHeight;}
+function creS(){var c=document.getElementById('chat-msgs'),d=document.createElement('div');d.className='msg-wrap';d.innerHTML='<div class="msg-agent"><div class="ava">🤖</div><div style="flex:1;min-width:0"><div class="bub" id="s-bub"></div><div class="tm" id="s-tm"></div></div></div>';c.appendChild(d);return d;}
+function updB(d,t){var b=d.querySelector('#s-bub');if(b)b.innerHTML=fmt(t);d.parentElement.scrollTop=d.parentElement.scrollHeight;}
+function updT(d){var e=d.querySelector('#s-tm');if(e)e.textContent=tm();var b=d.querySelector('#s-bub');if(b)b.removeAttribute('id');var t=d.querySelector('#s-tm');if(t)t.removeAttribute('id');}
+function addTyp(){var c=document.getElementById('chat-msgs'),d=document.createElement('div');d.id='typing-msg';d.className='msg-wrap';d.innerHTML='<div class="msg-agent"><div class="ava">🤖</div><div class="bub"><div class="typing"><span></span><span></span><span></span></div></div></div>';c.appendChild(d);c.scrollTop=c.scrollHeight;}
+function remTyp(){var e=document.getElementById('typing-msg');if(e)e.remove();}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+function fmt(t){return t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>').replace(/^- (.+)$/gm,'• $1');}
 </script>
 </body>
 </html>
